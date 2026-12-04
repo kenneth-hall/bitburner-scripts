@@ -6,6 +6,16 @@ one-or-two-line summary; the full design/validation story lives in the linked ph
 
 ---
 
+## 2026-12-04
+
+- **`bladeburnermanager.js` now spends skill points itself (caps lifted).** BN14 banked 27.4k SP for
+  14 days because the manager's BN6-era caps (BI/DO/Tracer 25, Reaper 6, Overclock held at 17 pending
+  Q10) stopped it while every node since BN7 was topped up by hand with `bbskillbuy.js`. New policy:
+  Reaper 50 -> Overclock 90 first, then Blade's Intuition + Digital Observer **uncapped**, bought as a
+  cost-balanced pair (list order starved DO in BN10). Regime caveat in the code: Overclock was dead in
+  stamina-bound BN6. RAM unchanged (99.00 GB); 1675 tests pass; live-verified 2026-12-04 (`skill-buy`
+  BI 55/56 in `logs/bladeburner-log.json`). Runbook step 5 is now automatic.
+
 ## 2026-11-20
 
 - **Bladeburner entry is now automatic (daemon `planBbEntry`).** Twice (BN13, BN14) combat crossed

@@ -515,16 +515,41 @@ describe('pickRankAction', () => {
 // --- planSkillBuy (unchanged from Phase 38 -- SKILL_BUY_ORDER/SKILL_LEVEL_CAP/OVERCLOCK_HOLD_LEVEL survive) --
 
 describe('planSkillBuy', () => {
-  it('buys the highest-priority affordable skill (success skills first)', () => {
-    const levels = {};
-    const costs = { Overclock: 5, "Blade's Intuition": 1 };
-    const buy = planSkillBuy(levels, 10, costs);
-    expect(buy).toEqual({ skill: "Blade's Intuition", toLevel: 1, cost: 1 });
+  it('buys the bounded early levers first (Reaper, then Overclock), before success skills', () => {
+    const costs = { Reaper: 5, Overclock: 5, "Blade's Intuition": 1 };
+    expect(planSkillBuy({}, 10, costs)).toEqual({ skill: 'Reaper', toLevel: 1, cost: 5 });
+    expect(planSkillBuy({ Reaper: 50 }, 10, costs).skill).toBe('Overclock');
   });
 
-  it('holds Overclock at its cap so a large SP balance cannot drain into it', () => {
-    const levels = { "Blade's Intuition": 25, 'Digital Observer': 25, Tracer: 25, Overclock: OVERCLOCK_HOLD_LEVEL, Reaper: 6, 'Evasive System': 6 };
+  it('caps match bbskillbuy.js: Reaper 50, Overclock 90 (game max), BI/DO uncapped', () => {
+    expect(SKILL_LEVEL_CAP.Reaper).toBe(50);
+    expect(OVERCLOCK_HOLD_LEVEL).toBe(90);
+    expect(SKILL_LEVEL_CAP["Blade's Intuition"]).toBeUndefined();
+    expect(SKILL_LEVEL_CAP['Digital Observer']).toBeUndefined();
+    expect(SKILL_BUY_ORDER.slice(0, 2)).toEqual(['Reaper', 'Overclock']);
+  });
+
+  it('regression (BN14 drift): banked SP at the old 25/17/6 caps is spent, not held', () => {
+    const levels = { "Blade's Intuition": 25, 'Digital Observer': 25, Tracer: 25, Overclock: 17, Reaper: 6, 'Evasive System': 6 };
     const costs = { Overclock: 27, "Blade's Intuition": 100, 'Digital Observer': 100, Tracer: 100, Reaper: 10, 'Evasive System': 10 };
+    expect(planSkillBuy(levels, 27_000, costs)).toEqual({ skill: 'Reaper', toLevel: 7, cost: 10 });
+  });
+
+  it('balances the BI/DO pair by cost instead of starving the second in list order', () => {
+    const levels = { Reaper: 50, Overclock: 90, "Blade's Intuition": 300, 'Digital Observer': 250 };
+    const costs = { "Blade's Intuition": 900, 'Digital Observer': 600 };
+    expect(planSkillBuy(levels, 100_000, costs).skill).toBe('Digital Observer');
+  });
+
+  it('waits for SP rather than buying the dearer pair member when the cheaper is unaffordable', () => {
+    const levels = { Reaper: 50, Overclock: 90, Tracer: 25, 'Evasive System': 6 };
+    const costs = { "Blade's Intuition": 900, 'Digital Observer': 600 };
+    expect(planSkillBuy(levels, 500, costs)).toBeNull();
+  });
+
+  it('holds every capped skill once all caps are reached and BI/DO are unaffordable', () => {
+    const levels = { Tracer: 25, Overclock: OVERCLOCK_HOLD_LEVEL, Reaper: 50, 'Evasive System': 6 };
+    const costs = { Overclock: 27, "Blade's Intuition": 200_000, 'Digital Observer': 200_000, Tracer: 100, Reaper: 10, 'Evasive System': 10 };
     expect(planSkillBuy(levels, 100_000, costs)).toBeNull();
   });
 

@@ -19,7 +19,9 @@ Interface/mechanics: `docs/bladeburner-reference.md`. Estimates: `docs/estimatio
    from workers (`hosts.js` `HOME_RESERVE_GB`).
 4. Sleeve on `Infiltrate Synthoids` (set in the Sleeves UI; adds a flat +0.4987/min regen to every
    action's count — keeps `Tracking` alive).
-5. **Early SP spend:** `run bbskillbuy.js 25` = Reaper + Overclock only (needs 21.6 GB free; kill
+5. **Early SP spend — automatic since 2026-12-04:** `bladeburnermanager.js` buys Reaper 50 → Overclock 90 →
+   BI/DO (uncapped, balanced) one level per tick. `bbskillbuy.js` is now only a bulk catch-up. Historical:
+   **Early SP spend:** `run bbskillbuy.js 25` = Reaper + Overclock only (needs 21.6 GB free; kill
    `backdoorwd.js` first). In BN11 this lifted the grind 954 → ~9,700 rank/h. Do it **early** (rank
    ~25k), not at 79k like BN11.
 6. Grind to **rank 400,000** (gate on the last op, not the win condition).

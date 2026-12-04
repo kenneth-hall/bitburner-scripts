@@ -133,19 +133,26 @@ export const REP_STARVED_RATE = 0.5;
 export const REP_STARVED_CLEAR_RATE = 1.0;
 export const REP_STARVED_CLEAR_MS = 5 * 60_000;
 
-// S4 -- Overclock is HELD at the current live level. Q10 UNRESOLVED (per-action vs
-// per-second stamina cost) -- raising this requires (a) a recorded Q10 answer in
-// docs/bladeburner-reference.md §8 and (b) this edit. No runtime path lifts it.
-export const OVERCLOCK_HOLD_LEVEL = 17;
-export const SKILL_BUY_ORDER = ["Blade's Intuition", "Digital Observer", "Tracer", "Overclock", "Reaper", "Evasive System"];
+// Skill policy (2026-12-04). The old BN6-era caps (BI/DO/Tracer 25, Reaper 6, Overclock
+// HELD at 17 pending Q10) silently banked 27k SP for 14 days in BN14 while every node since
+// BN7 was being topped up by hand with bbskillbuy.js. The caps now match bbskillbuy.js:
+// Reaper 50 + Overclock 90 first (bounded, cheap, the BN11/BN7 early-spend lesson), then
+// Blade's Intuition + Digital Observer UNCAPPED as a balanced pair (success multiplier is
+// the product (1+0.03*BI)(1+0.04*DO); list order alone starved the second skill in BN10).
+// REGIME CAVEAT: Overclock measured DEAD in BN6 (Q10: stamina per action, stamina-bound
+// grind) and x3 in BN7 (time-bound). Max 90 is the right default because every node since
+// has been time-bound once Reaper is bought; if a node is stamina-bound again, lower this.
+export const OVERCLOCK_HOLD_LEVEL = 90; // name kept for importers; 90 is the game max
+export const SKILL_BUY_ORDER = ["Reaper", "Overclock", "Blade's Intuition", "Digital Observer", "Tracer", "Evasive System"];
 export const SKILL_LEVEL_CAP = {
-  "Blade's Intuition": 25,
-  "Digital Observer": 25,
-  Tracer: 25,
+  Reaper: 50,
   Overclock: OVERCLOCK_HOLD_LEVEL,
-  Reaper: 6,
+  Tracer: 25,
   "Evasive System": 6,
 };
+// Skills bought as a group: whenever the planner reaches any member, it buys the cheapest
+// uncapped member (or waits for SP if that one is unaffordable -- never the dearer one).
+export const SKILL_BALANCED_GROUPS = [["Blade's Intuition", "Digital Observer"]];
 
 // S5 -- Stage B is gated shut. Q11 UNRESOLVED (HP cost per failed operation). Flipping
 // requires (a) a recorded Q11 answer and a measured HP budget and (b) this edit.
@@ -542,23 +549,40 @@ export function realisedFloorScore(actionState, timeMs, mode = OBJECTIVE_MODE) {
 
 /**
  * Pure. At most one skill buy per call. `costs` is a live single-level snapshot.
- * Overclock is unreachable at/above `SKILL_LEVEL_CAP.Overclock` (== OVERCLOCK_HOLD_LEVEL)
- * -- the Q10 safety test.
+ * Skills walk `order`; a capped skill is skipped. A skill in a balanced group is replaced by
+ * the group's cheapest uncapped member; if that is unaffordable the whole group waits (the
+ * walk continues to later skills, which are all small-capped).
  * @param {Record<string, number>} skillLevels
  * @param {number} points
  * @param {Record<string, number>} costs
- * @param {{order?: string[], levelCap?: Record<string, number>}} policy
+ * @param {{order?: string[], levelCap?: Record<string, number>, groups?: string[][]}} policy
  */
 export function planSkillBuy(skillLevels, points, costs, policy = {}) {
   const order = policy.order ?? SKILL_BUY_ORDER;
   const levelCap = policy.levelCap ?? SKILL_LEVEL_CAP;
+  const groups = policy.groups ?? SKILL_BALANCED_GROUPS;
+  const costOf = (s) => {
+    const c = costs[s];
+    return c === undefined || !Number.isFinite(c) ? Infinity : c;
+  };
+  const uncapped = (s) => {
+    const cap = levelCap[s];
+    return cap === undefined || (skillLevels[s] ?? 0) < cap;
+  };
+  const doneGroups = new Set();
   for (const skill of order) {
-    const level = skillLevels[skill] ?? 0;
-    const cap = levelCap[skill];
-    if (cap !== undefined && level >= cap) continue;
-    const cost = costs[skill];
-    if (cost === undefined || !Number.isFinite(cost) || cost > points) continue;
-    return { skill, toLevel: level + 1, cost };
+    let pick = skill;
+    const group = groups.find((g) => g.includes(skill));
+    if (group) {
+      if (doneGroups.has(group)) continue;
+      doneGroups.add(group);
+      const openSkills = group.filter(uncapped);
+      if (openSkills.length === 0) continue;
+      pick = openSkills.reduce((a, b) => (costOf(b) < costOf(a) ? b : a));
+    } else if (!uncapped(skill)) continue;
+    const cost = costOf(pick);
+    if (cost > points) continue;
+    return { skill: pick, toLevel: (skillLevels[pick] ?? 0) + 1, cost };
   }
   return null;
 }
