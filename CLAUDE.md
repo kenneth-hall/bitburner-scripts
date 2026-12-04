@@ -27,6 +27,14 @@ on request — hold to them even when the moment is uncomfortable.
     order says BN8, which has Bladeburner disabled (needs a stock route nobody has built). Default:
     decide before the BN14 gate is reached; if undecided at the gate, choose BN15. ⚠️ **ONE-WAY TRAP:
     accept the Gift BEFORE any aug purchase (NFG excepted).** `aug-buy-off.txt` on home is the guard.
+  - **2026-12-04 01:35 UTC — 14-DAY DRIFT CAUGHT (Claude autonomous).** Found rank 96.6k (0/21 ops),
+    ~900 rank/h, **27.4k SP never spent**, sleeve **idle** (step 4 never done), `stanekcharger.js`
+    **not running** (a game restart; it isn't daemon-launched), $221b idle. Fixed: `bbskillbuy.js` →
+    Reaper 6→50, Overclock 17→90 (success ×3.5→×8.7, time ×0.83→×0.10); charger restarted + `stanekbuy.js
+    262144` (256 TB, $14.4b; its coords were still BN13's — fixed) → stats ×1.185→×1.28 after one pass;
+    sleeve → Infiltrate Synthoids (UI-verified). **Baseline for the effect:** rank 96,598.7 @ epoch
+    1796347948, 1h rate 901/h, 24h 815/h (`logs/bladeburner-state.json` `rates`). **Next:** re-read
+    `run ladderstatus.js` ≥2h later; re-run `bbskillbuy.js` (BI/DO toward 200) as SP refills.
   - **2026-11-20 00:45 UTC — DIVISION JOINED.** Combat had reached 113 (gate 100) with nothing acting
     on it — the BN13 lesson recurring. Claude: `joinbladeburner.js` (rank read 0.16 and climbing =
     verified), home RAM 64 → 256 GB ($31.9m + $100.7m via `upgradehomeramonce.js`), and the daemon

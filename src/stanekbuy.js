@@ -10,7 +10,7 @@ import { recordTransaction } from "./translog.js";
 const WORKER = "stanekworker.js";
 // Root coords of the 5 stat fragments from stanekplace.js LAYOUT, in board-read order --
 // must match stanekcharger.js's args exactly so it recognises this worker as its own.
-const FRAGMENT_COORDS = [0, 0, 1, 0, 3, 0, 0, 2, 3, 3];
+const FRAGMENT_COORDS = [1, 3, 2, 1, 0, 2, 2, 0]; // BN14 5x5 layout, activeFragments() order minus booster
 
 /** @param {NS} ns */
 export async function main(ns) {
