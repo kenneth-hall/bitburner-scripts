@@ -1,11 +1,63 @@
 # BitNode history (moved out of CLAUDE.md, 2026-10-18)
 
 Verbatim archive of the closed "Current goal" blocks that used to live in `CLAUDE.md`
-(BN13 → BN7 → BN11 → BN3 → BN9 → BN10 → BN6 → BN2/BN5/BN1, newest first). **Closed history: read it for its
+(BN14 → BN13 → BN7 → BN11 → BN3 → BN9 → BN10 → BN6 → BN2/BN5/BN1, newest first). **Closed history: read it for its
 lessons and evidence, never as current state.** Live state is in `CLAUDE.md`; the proven ladder
 procedure is in `docs/bladeburner-ladder-runbook.md`; the distilled transferable lessons are in
 `CLAUDE.md` § "Durable lessons". Nothing was reworded in the move, so internal phrases like
 "the block above/below" refer to this file's order, and stamped numbers are as stale as their stamps.
+
+- **[CLOSED 2026-12-09] BN14 goal block** - cleared by `bnclear.js 8 confirm`
+  (`logs/bnclear-1796824176795.json`): ops 1-20 in one dry round (`bnclear-1796784601306.json`), then
+  Operation Daedalus after **10 failed attempts** (-76k rank, 608k -> 532k; pMin 0.12), destroyed into
+  BN8 at **2026-12-09 17:40 UTC**. Entry -> clear about **20.6 days**. SP refill to success x67.8.
+  Lesson: the destroy was unattended and nobody had a BN8 opening ready, so BN8 idled 15 days.
+  Verbatim block as it stood:
+  - **Current goal (keep this line current):** **🟢 IN BN14 (entered 2026-11-19 02:04 UTC by
+    `bnclear.js 14 confirm` — `logs/bnclear-1795046745080.json`; node live-confirmed BN14 by
+    `bitnodemults.js` 2026-11-20 — `logs/bitnodemults-1795135505428.json`, matches the prose below).** BN13 cleared in ~19 d
+    (SF13.1). Route: the Bladeburner ladder —
+    [`docs/bladeburner-ladder-runbook.md`](docs/bladeburner-ladder-runbook.md). Held SFs
+    **1.3 · 2 · 3 · 4.3 · 5 · 6 · 7.1 · 9 · 10 · 11 · 13.1** (SF13.1 live-confirmed 2026-11-20). History of every
+    earlier node: [`docs/bitnode-history.md`](docs/bitnode-history.md) — closed, read for lessons only.
+    - **BN14 multipliers (prose/matrix log `logs/bitnodemults-1789920276346.json`, not yet live-read):**
+      `BladeburnerRank` 0.6 · `BladeburnerSkillCost` 2 · combat level **0.50** (the long pole: combat-100
+      gate ~9–17 h) · `HackingLevelMultiplier` 0.4 · `HackExpGain` 1 · `CrimeMoney` 0.75 ·
+      `ScriptHackMoney` 0.3 · `ServerMaxMoney` 0.7 · `FactionWorkRepGain` 0.2 ·
+      `StaneksGiftPowerMultiplier` 0.5 · `StaneksGiftExtraSize` −1.
+    - **Plan (per `docs/bitnodes.md` recommendation):** accept Stanek's Gift (Chongqing, $200k travel)
+      → combat 100 (Mug) → `joinbladeburner.js` → home RAM to 256 GB → manager + sleeve → early SP spend
+      at ~25k rank → grind to 400k → `bnclear.js <next> confirm` (🔴 irreversible). **Open: which node next** — the
+      order says BN8, which has Bladeburner disabled (needs a stock route nobody has built). Default:
+      decide before the BN14 gate is reached; if undecided at the gate, choose BN15. ⚠️ **ONE-WAY TRAP:
+      accept the Gift BEFORE any aug purchase (NFG excepted).** `aug-buy-off.txt` on home is the guard.
+    - **2026-12-04 01:35 UTC — 14-DAY DRIFT CAUGHT (Claude autonomous).** Found rank 96.6k (0/21 ops),
+      ~900 rank/h, **27.4k SP never spent**, sleeve **idle** (step 4 never done), `stanekcharger.js`
+      **not running** (a game restart; it isn't daemon-launched), $221b idle. Fixed: `bbskillbuy.js` →
+      Reaper 6→50, Overclock 17→90 (success ×3.5→×8.7, time ×0.83→×0.10); charger restarted + `stanekbuy.js
+      262144` (256 TB, $14.4b; its coords were still BN13's — fixed) → stats ×1.185→×1.28 after one pass;
+      sleeve → Infiltrate Synthoids (UI-verified). **Baseline for the effect:** rank 96,598.7 @ epoch
+      1796347948, 1h rate 901/h, 24h 815/h (`logs/bladeburner-state.json` `rates`). **Next:** re-read
+      `run ladderstatus.js` ≥2h later; re-run `bbskillbuy.js` (BI/DO toward 200) as SP refills.
+    - **2026-11-20 00:45 UTC — DIVISION JOINED.** Combat had reached 113 (gate 100) with nothing acting
+      on it — the BN13 lesson recurring. Claude: `joinbladeburner.js` (rank read 0.16 and climbing =
+      verified), home RAM 64 → 256 GB ($31.9m + $100.7m via `upgradehomeramonce.js`), and the daemon
+      auto-launched `bladeburnermanager.js`. Stanek: 5x5 layout placed (60a82cf), 4 stat fragments
+      charging (×1.18 each at last read). **Next:** sleeve → `Infiltrate Synthoids` (UI, runbook step 4);
+      `bbskillbuy.js 25` at ~25k rank. **The join + home-RAM climb are now automated** (daemon
+      `planBbEntry`, d0dbd10; opt out `bbentry-off.txt`) — first live run is next node. Mind the daemon: it re-fills freed home RAM with `augfarmer.js`
+      (64 GB, observe-only under `aug-buy-off.txt`) within seconds.
+    - **BN14 opening (2026-11-19, Claude autonomous):** ✅ **Stanek's Gift ACCEPTED** (UI, Chongqing —
+      "your body is pure", Gift nav present; player is now in Chongqing). Fragments **not placed yet**:
+      `stanekplace.js` hard-codes BN13's 6x5 layout and BN14's board is smaller (ExtraSize −1) —
+      re-derive the layout once home RAM can run `stanekprobe.js` (7.9 GB); charging needs RAM anyway.
+      `aug-buy-off.txt` left in place on purpose (keeps money for home RAM; augfarmer can't fit anyway).
+      Mug running (unfocused). Removed `xp-off.txt`
+      (BN13 leftover; at hacking 1 the batcher had no targets). Home 32 GB is saturated by daemon +
+      companions, so `xpfarm.js` was scp'd to and run on **foodnstuff** (host-scoped: its state file
+      won't reach `logs/`). `share-off.txt` still set (deliberate). Lesson carried from BN13: the
+      combat gate being met acts on nothing by itself — check combat vs. 100 and rank vs. gate every
+      session. **Check `bladeburner-off.txt` on home before diagnosing a silent engine.**
 
 - **[CLOSED 2026-11-19] BN13 goal block** — cleared by `bnclear.js 14 confirm`
   (`logs/bnclear-1795046745080.json`): Operation Typhoon (rank 1.88M) and Operation Daedalus (1.90M)

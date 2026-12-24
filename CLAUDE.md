@@ -9,51 +9,28 @@ solutions — work from game mechanics and the API.
 ## Working with Kenneth (read at session start)
 Act as a collaborator who pushes back, not a service that complies. These fire on triggers, not
 on request — hold to them even when the moment is uncomfortable.
-- **Current goal (keep this line current):** **🟢 IN BN14 (entered 2026-11-19 02:04 UTC by
-  `bnclear.js 14 confirm` — `logs/bnclear-1795046745080.json`; node live-confirmed BN14 by
-  `bitnodemults.js` 2026-11-20 — `logs/bitnodemults-1795135505428.json`, matches the prose below).** BN13 cleared in ~19 d
-  (SF13.1). Route: the Bladeburner ladder —
-  [`docs/bladeburner-ladder-runbook.md`](docs/bladeburner-ladder-runbook.md). Held SFs
-  **1.3 · 2 · 3 · 4.3 · 5 · 6 · 7.1 · 9 · 10 · 11 · 13.1** (SF13.1 live-confirmed 2026-11-20). History of every
-  earlier node: [`docs/bitnode-history.md`](docs/bitnode-history.md) — closed, read for lessons only.
-  - **BN14 multipliers (prose/matrix log `logs/bitnodemults-1789920276346.json`, not yet live-read):**
-    `BladeburnerRank` 0.6 · `BladeburnerSkillCost` 2 · combat level **0.50** (the long pole: combat-100
-    gate ~9–17 h) · `HackingLevelMultiplier` 0.4 · `HackExpGain` 1 · `CrimeMoney` 0.75 ·
-    `ScriptHackMoney` 0.3 · `ServerMaxMoney` 0.7 · `FactionWorkRepGain` 0.2 ·
-    `StaneksGiftPowerMultiplier` 0.5 · `StaneksGiftExtraSize` −1.
-  - **Plan (per `docs/bitnodes.md` recommendation):** accept Stanek's Gift (Chongqing, $200k travel)
-    → combat 100 (Mug) → `joinbladeburner.js` → home RAM to 256 GB → manager + sleeve → early SP spend
-    at ~25k rank → grind to 400k → `bnclear.js <next> confirm` (🔴 irreversible). **Open: which node next** — the
-    order says BN8, which has Bladeburner disabled (needs a stock route nobody has built). Default:
-    decide before the BN14 gate is reached; if undecided at the gate, choose BN15. ⚠️ **ONE-WAY TRAP:
-    accept the Gift BEFORE any aug purchase (NFG excepted).** `aug-buy-off.txt` on home is the guard.
-  - **2026-12-04 01:35 UTC — 14-DAY DRIFT CAUGHT (Claude autonomous).** Found rank 96.6k (0/21 ops),
-    ~900 rank/h, **27.4k SP never spent**, sleeve **idle** (step 4 never done), `stanekcharger.js`
-    **not running** (a game restart; it isn't daemon-launched), $221b idle. Fixed: `bbskillbuy.js` →
-    Reaper 6→50, Overclock 17→90 (success ×3.5→×8.7, time ×0.83→×0.10); charger restarted + `stanekbuy.js
-    262144` (256 TB, $14.4b; its coords were still BN13's — fixed) → stats ×1.185→×1.28 after one pass;
-    sleeve → Infiltrate Synthoids (UI-verified). **Baseline for the effect:** rank 96,598.7 @ epoch
-    1796347948, 1h rate 901/h, 24h 815/h (`logs/bladeburner-state.json` `rates`). **Next:** re-read
-    `run ladderstatus.js` ≥2h later; re-run `bbskillbuy.js` (BI/DO toward 200) as SP refills.
-  - **2026-11-20 00:45 UTC — DIVISION JOINED.** Combat had reached 113 (gate 100) with nothing acting
-    on it — the BN13 lesson recurring. Claude: `joinbladeburner.js` (rank read 0.16 and climbing =
-    verified), home RAM 64 → 256 GB ($31.9m + $100.7m via `upgradehomeramonce.js`), and the daemon
-    auto-launched `bladeburnermanager.js`. Stanek: 5x5 layout placed (60a82cf), 4 stat fragments
-    charging (×1.18 each at last read). **Next:** sleeve → `Infiltrate Synthoids` (UI, runbook step 4);
-    `bbskillbuy.js 25` at ~25k rank. **The join + home-RAM climb are now automated** (daemon
-    `planBbEntry`, d0dbd10; opt out `bbentry-off.txt`) — first live run is next node. Mind the daemon: it re-fills freed home RAM with `augfarmer.js`
-    (64 GB, observe-only under `aug-buy-off.txt`) within seconds.
-  - **BN14 opening (2026-11-19, Claude autonomous):** ✅ **Stanek's Gift ACCEPTED** (UI, Chongqing —
-    "your body is pure", Gift nav present; player is now in Chongqing). Fragments **not placed yet**:
-    `stanekplace.js` hard-codes BN13's 6x5 layout and BN14's board is smaller (ExtraSize −1) —
-    re-derive the layout once home RAM can run `stanekprobe.js` (7.9 GB); charging needs RAM anyway.
-    `aug-buy-off.txt` left in place on purpose (keeps money for home RAM; augfarmer can't fit anyway).
-    Mug running (unfocused). Removed `xp-off.txt`
-    (BN13 leftover; at hacking 1 the batcher had no targets). Home 32 GB is saturated by daemon +
-    companions, so `xpfarm.js` was scp'd to and run on **foodnstuff** (host-scoped: its state file
-    won't reach `logs/`). `share-off.txt` still set (deliberate). Lesson carried from BN13: the
-    combat gate being met acts on nothing by itself — check combat vs. 100 and rank vs. gate every
-    session. **Check `bladeburner-off.txt` on home before diagnosing a silent engine.**
+- **Current goal (keep this line current):** **🟢 IN BN8 (Ghost of Wall Street), entered 2026-12-09
+  ~17:40 UTC by `bnclear.js 8 confirm`** (`logs/bnclear-1796824176795.json`; BN14 cleared in ~20.6 d).
+  The node then sat **idle for 15 days** ($250m untouched, nothing running) until 2026-12-24 15:30 UTC,
+  when the stock engine was built and started. History of every earlier node:
+  [`docs/bitnode-history.md`](docs/bitnode-history.md) - closed, read for lessons only.
+  - **Economy = `stocktrader.js` and nothing else** (every other income is ×0). Resident on home,
+    28.35 GB; design and controls: [`docs/stock-engine.md`](docs/stock-engine.md) §0; mechanics: [`docs/stock-reference.md`](docs/stock-reference.md). Read
+    `logs/stock-state.json` (`equity`, `perf.index`, `held`) and `logs/stock-log.json`. **Check
+    `stock-off.txt` on home first if it is silent**: the 35% drawdown breaker writes that file.
+  - 🔴 **Do NOT start `daemon.js` here.** Its companions spend cash (port openers up to $250m, cloud
+    servers) that is the trading capital, on a batcher that earns $0. `xpfarm.js` runs standalone
+    (spends nothing); `run rootall.js` does the rooting the daemon used to do.
+  - 🔴 **An augmentation install destroys all stock value and cash.** Hold installs until the Red Pill.
+  - **Route:** trade → 4S TIX ($25b, bought automatically at $32b equity) → spend profit on home RAM,
+    port openers and cloud RAM for hacking XP → Daedalus invite (30 augs, $100b, hacking 2,500) →
+    **donate for rep (BN8 needs 0 favor to donate)** → The Red Pill → install → `w0r1d_d43m0n`.
+    **Open:** do *grafted* augs count toward Daedalus's 30? The in-game guide recommends grafting
+    in BN8 but does not say. Unverified; it decides how the 30 are
+    reached without an install. Settle it with a probe once equity passes ~$5b; default is grafting.
+  - **Next session:** read `perf.index` against the start (equity $239.9m, first `equity`
+    entry in `stock-log.json`); if positive, begin the RAM/opener spend. Bladeburner, gang, corp and
+    Stanek are all unavailable in BN8.
 - **Durable lessons (distilled from five node clears; evidence in `docs/bitnode-history.md`):**
   - A progress target is not a win condition (rank 400k is a gate; the clear is all 21 ops + destroy).
     Re-derive the goal periodically.
@@ -360,7 +337,7 @@ the same commit as the change it describes, so it doesn't become a separate git 
 
 **Keep the engine reference docs current *without being asked*.** The gated references —
 [`docs/gang-engine.md`](docs/gang-engine.md), [`docs/batcher-engine.md`](docs/batcher-engine.md),
-[`docs/stock-engine.md`](docs/stock-engine.md), and (added 2026-07-29)
+[`docs/stock-reference.md`](docs/stock-reference.md) (mechanics) + [`docs/stock-engine.md`](docs/stock-engine.md) (strategy), and (added 2026-07-29)
 [`docs/bladeburner-reference.md`](docs/bladeburner-reference.md) +
 [`docs/bn6-playbook.md`](docs/bn6-playbook.md) — are the durable homes for each subsystem's
 architecture, strategy, and open questions, and the thing future sessions read to answer "what's
@@ -455,7 +432,7 @@ gets cleared.
 ⚠️ **`bn6-playbook.md`, `bn3-playbook.md` and `docs/phases/phase-43-bn9-opening.features.md` are
 NODE-SPECIFIC and their nodes are closed** — the engine's *mechanics* generalise, their per-node
 numbers do not (e.g. BN9's "never install an augmentation" rail was a Hacknet-Server argument).
-The **current node is BN14**: live state in the "Current goal" line, the clear procedure in
+The **current node is BN8** (stock route, no Bladeburner): live state in the "Current goal" line; the Bladeburner clear procedure for other nodes is in
 [`docs/bladeburner-ladder-runbook.md`](docs/bladeburner-ladder-runbook.md), cross-node comparisons in
 `docs/bitnodes.md`, closed-node history in `docs/bitnode-history.md`. `bn3-playbook.md` opens with a
 routing table saying where each fact lives; honour it. No BN13 phase doc exists, deliberately: if BN13

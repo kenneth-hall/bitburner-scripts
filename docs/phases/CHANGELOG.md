@@ -6,6 +6,16 @@ one-or-two-line summary; the full design/validation story lives in the linked ph
 
 ---
 
+## 2026-12-24
+
+- **Stock engine built (`stocktrader.js`) and BN8 un-stuck.** BN8 had idled 15 days after the unattended
+  BN14 clear. New: the trader (long + short, Bayesian forecast filter, auto 4S purchase, drawdown
+  breaker), `rootall.js`, `sleevestudy.js`, `tools/stocksim.mjs`, `tools/stockcal.mjs`, 9 tests. The edge
+  was measured on live prices, not assumed. See [`stock-engine.md`](../stock-engine.md).
+- **`docs/stock-reference.md` added** from a full read of the in-game docs, the Stock Market panel and the
+  API files. Corrects two old claims: trades move the forecast rather than the price, and spreads/share
+  caps are re-rolled per node. `stockrecon.js` now also records the server map.
+
 ## 2026-12-04
 
 - **`bladeburnermanager.js` now spends skill points itself (caps lifted).** BN14 banked 27.4k SP for

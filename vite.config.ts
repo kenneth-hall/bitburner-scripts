@@ -91,6 +91,9 @@ export default defineConfig({
         if (/^stockprobe-\d+\.json$/.test(file)) return `logs/${file}`; // src/stockprobe.js -- stock access flags + StockMarketConstants, one file per run (stock-engine prep) // src/worldprobe.js -- w0r1d_d43m0n gate probe, one file per run; Phase 33's WD-gate checkpoint (was never wired in before -- see that script's header)
         if (/^stockrecon-\d+\.json$/.test(file)) return `logs/${file}`; // src/stockrecon.js -- post-TIX read-only harvest (symbols, org/forecast/nextUpdate gates, per-symbol prices + round-trip friction), one file per run
         if (/^stockpostest-(buy|check)-\d+\.json$/.test(file)) return `logs/${file}`; // src/stockpostest.js -- OQ2 install-boundary experiment (position + money before/after an install), one file per run
+        if (file === 'stock-state.json') return 'logs/stock-state.json'; // src/stocktrader.js -- overwrite-in-place snapshot (equity, positions, beliefs), the BN8 income engine
+        if (file === 'stock-history.json') return 'logs/stock-history.json'; // src/stocktrader.js -- raw per-tick mids, input to tools/stockcal.mjs
+        if (file === 'stock-log.json') return 'logs/stock-log.json'; // src/stocktrader.js -- ring-capped trades + 5-min equity samples
         if (/^worktypeprobe-\d+\.json$/.test(file)) return `logs/${file}`; // src/worktypeprobe.js -- which joined factions offer faction work, one file per run (root-caused augfarmer's NiteSec workForFaction throw: gang factions offer none)
         if (file === 'gang-state.json') return 'logs/gang-state.json'; // Phase 27 Tier 1 -- gangmanager.js overwrite-in-place snapshot + restart-persistence source
         if (file === 'gang-log.json') return 'logs/gang-log.json'; // Phase 27 Tier 1 -- gangmanager.js ring-capped event log (recruit/promote/demote/sink/startup/off-marker)

@@ -22,6 +22,11 @@ do, and what's broken?*
 
 ## Bugs
 
+- **🟢 NEW 2026-12-24 — `cli.mjs dismiss` misses the "Offline for N hours" popup after a game launch.**
+  It blocks `terminal`/`goto` (30 s timeouts) while `dismiss` reports "no modal/popup found". Pressing
+  Escape via Playwright clears it, the same workaround as the Source-File popup. **Next:** have
+  `dismissModal` in `tools/bb/driver.mjs` press Escape when the dialog text starts with `Offline for`.
+
 - **🟢 NEW 2026-09-24 — `augcheck.js` output never reaches `logs/`; there is no `vite.config.ts`
   filter for it.** `docs/scripts.md` says it writes `logs/augcheck-<epoch>.txt`, and the script does
   call `ns.write("logs/augcheck-" + ts + ".txt", ...)` (`src/augcheck.js:54`) — but no `location()`

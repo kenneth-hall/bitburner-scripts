@@ -9,10 +9,13 @@
  *   - per-symbol ask/bid/spread/maxShares, and the real round-trip friction
  *     (getPurchaseCost - getSaleGain at ~5% of max shares) that any trade edge
  *     must clear -- all read-only, no shares are ever bought.
+ *   - which servers carry a stock's organization (the hack/grow influence map)
  *
  * Writes stockrecon-<epoch>.json (synced to logs/ via vite.config.ts). Read-only:
  * places no orders, holds no positions. ASCII-only (seeded via wget).
  */
+import { scanNetwork } from "./common.js";
+
 export async function main(ns) {
   const out = { ts: Date.now(), iso: new Date().toISOString() };
   out.access = {
@@ -78,6 +81,21 @@ export async function main(ns) {
       roundTripLossPct: cost > 0 ? rtLoss / cost : null,
     };
   });
+
+  // Server <-> stock map (added 2026-12-24): a stock can be pushed with hack/grow
+  // { stock: true } only if a server carries the same organization name.
+  const symByOrg = Object.fromEntries(out.stocks.map((x) => [x.org, x.sym]));
+  out.servers = scanNetwork(ns)
+    .map((h) => ({ h, info: ns.getServer(h) }))
+    .filter(({ info }) => symByOrg[info.organizationName])
+    .map(({ h, info }) => ({
+      sym: symByOrg[info.organizationName],
+      host: h,
+      reqHacking: info.requiredHackingSkill,
+      ports: info.numOpenPortsRequired,
+      maxMoney: info.moneyMax,
+      growth: info.serverGrowth,
+    }));
 
   ns.write(fileFor(out), JSON.stringify(out, null, 2), "w");
   ns.tprint(
