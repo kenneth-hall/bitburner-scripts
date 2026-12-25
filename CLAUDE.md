@@ -22,15 +22,17 @@ on request — hold to them even when the moment is uncomfortable.
     servers) that is the trading capital, on a batcher that earns $0. `xpfarm.js` runs standalone
     (spends nothing); `run rootall.js` does the rooting the daemon used to do.
   - 🔴 **An augmentation install destroys all stock value and cash.** Hold installs until the Red Pill.
-  - **Route:** trade → 4S TIX ($25b, bought automatically at $32b equity) → spend profit on home RAM,
-    port openers and cloud RAM for hacking XP → Daedalus invite (30 augs, $100b, hacking 2,500) →
-    **donate for rep (BN8 needs 0 favor to donate)** → The Red Pill → install → `w0r1d_d43m0n`.
-    **Open:** do *grafted* augs count toward Daedalus's 30? The in-game guide recommends grafting
-    in BN8 but does not say. Unverified; it decides how the 30 are
-    reached without an install. Settle it with a probe once equity passes ~$5b; default is grafting.
-  - **Next session:** read `perf.index` against the start (equity $239.9m, first `equity`
-    entry in `stock-log.json`); if positive, begin the RAM/opener spend. Bladeburner, gang, corp and
-    Stanek are all unavailable in BN8.
+  - **Route (running since 2026-12-25 16:00 UTC):** `bn8run.js`, resident on home: openers + root all ->
+    **graft 30 augs** (~19 h) -> Daedalus invite (30 augs, $100b, hacking 2,500) -> donate for rep ->
+    The Red Pill -> stops at stage `ready-to-install`. Read `logs/bn8run-state.json` (`stage`, `remaining`,
+    `hacking`) and `logs/bn8run-log.json`. Then, by hand: install -> `w0r1d_d43m0n` (hacking 3,000).
+    Design, and why those 30: [`docs/stock-engine.md`](docs/stock-engine.md) §4.
+  - 🔴 **Nothing else may take the player-action slot while it grafts** (`backdoorfactions.js`,
+    `augfarmer.js`, a class, travel by hand): the graft and its price are forfeited.
+  - **Open:** do grafted augs count toward Daedalus's 30? Not confirmed until the invite arrives. If all 30
+    are in, hacking is over 2,500 and no invite comes, the fallback is buying faction augs and installing.
+  - **Open (Kenneth):** which node next. The destroy needs a choice and nobody should repeat BN8's idle entry.
+  - Bladeburner, gang, corp and Stanek are all unavailable in BN8.
 - **Durable lessons (distilled from five node clears; evidence in `docs/bitnode-history.md`):**
   - A progress target is not a win condition (rank 400k is a gate; the clear is all 21 ops + destroy).
     Re-derive the goal periodically.

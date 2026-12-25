@@ -6,11 +6,13 @@ import { recordTransaction } from "./translog.js";
 
 /** @param {NS} ns */
 export async function main(ns) {
+  // Optional arg: the most any single tier may cost. Without it, drains the bankroll.
+  const maxTierCost = Number(ns.args[0]) || Infinity;
   const purchased = [];
 
   while (true) {
     const cost = ns.singularity.getUpgradeHomeRamCost();
-    if (ns.getPlayer().money < cost) break;
+    if (cost > maxTierCost || ns.getPlayer().money < cost) break;
     if (!ns.singularity.upgradeHomeRam()) break;
     purchased.push(cost);
     recordTransaction(ns, {

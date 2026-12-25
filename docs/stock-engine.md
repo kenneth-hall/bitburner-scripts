@@ -62,15 +62,27 @@ Access flags do survive an install, so they are bought once per node.
 - Cash reads near $0 when fully invested. **Budget from `stock-state.json` `equity`, not from cash.**
 - To fund a purchase, write the amount to `stock-reserve.txt`; cash builds up as positions close. It
   does not force a sale.
-- Do not run `daemon.js` in BN8: its companions spend trading capital on $0 hacking income.
+- Do not run `daemon.js` in BN8 (or anything that takes the action slot from `bn8run.js`): its companions spend trading capital on $0 hacking income.
 
 ## 4. Next steps, in order
 
-1. **Let it compound to $32b.** Judge it on `perf.index` over hours, not minutes.
-2. **After 4S:** measure how far a trade, a hack and a grow move the forecast (`stock-reference.md` §8).
-   That decides whether market manipulation is worth building.
-3. **Then manipulation, if it pays:** grow servers of stocks held long, hack those held short.
-   Reachable first: FNS, SGC, JGN, then OMGA, CTK, CTYS.
+**The engine has done its job.** In its first day equity went from $240m to about $10q (4S TIX included).
+Growth is now roughly linear, about $0.5q/h, because positions hit the share caps. Money is no longer the
+constraint, so market manipulation is not worth building in this node.
+
+What remains is time, and `src/bn8run.js` (resident) runs it:
+
+- **Why grafting:** it needs no install, so the cash survives until The Red Pill.
+- **Why those 30 augs:** entropy cuts every multiplier by 0.98 per graft (x0.545 at 30), and level scales
+  with the hacking multiplier. Computed from `logs/bn8recon-1798213959462.json`:
+
+  | Selection | Hours | Hacking mult after 30 | Exp needed for 2,500 |
+  |---|---|---|---|
+  | 30 fastest | 15.3 | 0.97 | 5e37 (impossible) |
+  | **Chosen** | **18.9** | **5.4** | **9e8** |
+  | Most hacking | 29.8 | 18.9 | 3e4 |
+
+- It buys openers, roots, grafts, joins Daedalus, donates and buys The Red Pill. It **never installs**.
 
 Not planned: limit/stop orders (the engine already checks every tick) and `promoteStock` (needs a
 darknet foothold).

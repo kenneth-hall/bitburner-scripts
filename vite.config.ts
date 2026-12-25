@@ -88,6 +88,7 @@ export default defineConfig({
         if (/^bn2probe-\d+\.json$/.test(file)) return `logs/${file}`; // Phase 29 -- player mults / faction rep / owned-aug recon, one file per run
         if (/^gangtaskcompare-\d+\.json$/.test(file)) return `logs/${file}`; // Phase 29 -- hacking-vs-combat gang task yield comparison, one file per run
         if (/^worldprobe-\d+\.json$/.test(file)) return `logs/${file}`;
+        if (/^bn8(recon-\d+|run-state|run-log)\.json$/.test(file)) return `logs/${file}`; // src/bn8recon.js (route recon) + src/bn8run.js (BN8 orchestrator state/log)
         if (/^stockprobe-\d+\.json$/.test(file)) return `logs/${file}`; // src/stockprobe.js -- stock access flags + StockMarketConstants, one file per run (stock-engine prep) // src/worldprobe.js -- w0r1d_d43m0n gate probe, one file per run; Phase 33's WD-gate checkpoint (was never wired in before -- see that script's header)
         if (/^stockrecon-\d+\.json$/.test(file)) return `logs/${file}`; // src/stockrecon.js -- post-TIX read-only harvest (symbols, org/forecast/nextUpdate gates, per-symbol prices + round-trip friction), one file per run
         if (/^stockpostest-(buy|check)-\d+\.json$/.test(file)) return `logs/${file}`; // src/stockpostest.js -- OQ2 install-boundary experiment (position + money before/after an install), one file per run

@@ -1,7 +1,7 @@
 // Pure-function tests for the Phase 20 production XP engine (spec: work item
 // 8). Mock-free -- every function under test is ns-free by design.
 import { describe, it, expect } from 'vitest';
-import { latestBatcherClaim, applyXpReserve, pickXpTargets, planXpJobs } from '../src/xpfarm.js';
+import { latestBatcherClaim, applyXpReserve, pickXpTargets, planXpJobs, xpRate } from '../src/xpfarm.js';
 import { XP_SCRIPTS } from '../src/scheduler.js';
 
 const NOW = 1_700_000_000_000;
@@ -108,6 +108,31 @@ describe('applyXpReserve', () => {
 });
 
 // --- pickXpTargets ----------------------------------------------------
+
+describe('exp-rate targeting (2026-12-25 stall)', () => {
+  it('prefers a fast easy server over a slow hard one, and floors time at one pass', () => {
+    const easy = xpRate({ baseSec: 15, chance: 0.9, hackTimeMs: 6_000 });
+    const hard = xpRate({ baseSec: 53, chance: 0.2, hackTimeMs: 400_000 });
+    expect(easy).toBeGreaterThan(hard);
+    expect(xpRate({ baseSec: 15, chance: 0.9, hackTimeMs: 1 })).toBe(easy);
+    const c = [
+      { server: 'hard', reqLevel: 512, maxMoney: 1, rooted: true, rate: hard },
+      { server: 'easy', reqLevel: 40, maxMoney: 1, rooted: true, rate: easy },
+    ];
+    expect(pickXpTargets(c, [], 1, 520)[0].server).toBe('easy');
+  });
+  it('overflow skips a target still above the security gap', () => {
+    const opts = { crushSecGap: 5, weakenSecPerThread: 0.05, crushOversize: 1.1, hackSecPerThread: 0.002, holdOversize: 1.25, holdHackWave: 2500, overflowEnabled: true };
+    const targets = [
+      { server: 'wild', sec: 53, minSec: 18, crushOk: false },
+      { server: 'tame', sec: 5, minSec: 5, crushOk: true },
+    ];
+    const { jobs } = planXpJobs([{ hostname: 'h', freeRam: 1e6 }], targets, { [XP_SCRIPTS.hack]: 1.7, [XP_SCRIPTS.weaken]: 1.75 }, opts);
+    const over = jobs.filter((j) => j.kind === 'overflow');
+    expect(over.length).toBeGreaterThan(0);
+    expect(over.every((j) => j.target === 'tame')).toBe(true);
+  });
+});
 
 describe('pickXpTargets', () => {
   const candidates = [

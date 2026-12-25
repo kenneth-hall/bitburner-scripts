@@ -65,6 +65,12 @@ Procedure:
 
 Related backlog items: "viteburner dev-server silently stops auto-exporting".
 
+## Uploads can stop while downloads keep working (observed 2026-12-25)
+
+Logs kept arriving, but an edited script was not pushed for 14 minutes, even after a `touch`. A fresh log is
+therefore not proof that an edit landed: check `dist/src/<file>` for the change **before** restarting a
+script. Restarting `npm run dev` pushed everything.
+
 ## Brand-new files silently never upload (observed 2026-07-22)
 
 A **newly created `src/` file with no in-game counterpart** gets `hmr add <file> (pending)`
@@ -76,7 +82,7 @@ new script that never arrives in-game (`ls --grep <name>` is the authoritative c
 
 **Workaround (proven):** seed the file into the game once, then normal sync takes over —
 after the in-game copy existed, the next touch uploaded and dumped to `dist/` normally.
-Seeding recipe: serve the file over localhost with CORS and pull it with in-game `wget`:
+**Now one command: `node tools/bb/seed.mjs <file>.js`.** What it does: serve the file over localhost with CORS and pull it with in-game `wget`:
 
 1. `node -e "<one-liner http server on :18777 serving src/ with Access-Control-Allow-Origin:*>"`
 2. `node tools/bb/cli.mjs terminal "wget http://localhost:18777/<file>.js <file>.js"`

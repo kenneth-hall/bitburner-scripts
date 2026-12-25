@@ -105,10 +105,21 @@ export function applyXpReserve(hosts, reserveFrac) {
 }
 
 /**
+ * Pure. Relative exp per thread-second for hacking a server as it stands now. Exp per
+ * hack is 3 + 0.3 * base security; a failed hack pays a quarter. A hack faster than one
+ * loop pass still occupies its RAM until the next pass, so time floors at loopMs.
+ */
+export function xpRate({ baseSec, chance, hackTimeMs }, loopMs = LOOP_MS) {
+  return ((3 + 0.3 * baseSec) * (0.25 + 0.75 * chance)) / Math.max(hackTimeMs, loopMs);
+}
+
+/**
  * Pure filter+sort: rooted, `reqLevel <= playerLevel`, `maxMoney > 0`, not
- * batcher-claimed -- sorted by reqLevel descending (highest exp/op first),
- * top `topN`.
- * @param {{server: string, reqLevel: number, maxMoney: number, rooted: boolean}[]} candidates
+ * batcher-claimed -- sorted by measured exp rate (`xpRate`) descending, ties and
+ * missing rates by reqLevel descending, top `topN`. (Was reqLevel alone until
+ * 2026-12-25: the hardest hackable server pays ~2.5x the exp per hack but took
+ * ~20x as long, so one newly rooted server stalled a 2 PB farm.)
+ * @param {{server: string, reqLevel: number, maxMoney: number, rooted: boolean, rate?: number}[]} candidates
  * @param {string[]} claimedServers
  * @param {number} topN
  * @param {number} playerLevel
@@ -117,7 +128,7 @@ export function pickXpTargets(candidates, claimedServers, topN, playerLevel) {
   const claimed = new Set(claimedServers);
   return candidates
     .filter((c) => c.rooted && c.reqLevel <= playerLevel && c.maxMoney > 0 && !claimed.has(c.server))
-    .sort((a, b) => b.reqLevel - a.reqLevel)
+    .sort((a, b) => (b.rate ?? 0) - (a.rate ?? 0) || b.reqLevel - a.reqLevel)
     .slice(0, topN);
 }
 
@@ -147,12 +158,12 @@ export function pickXpTargets(candidates, claimedServers, topN, playerLevel) {
  *     (spec point 4, keyed on the sec reading, not the crush/crush-wait
  *     split).
  * (d) Overflow: when `opts.overflowEnabled`, everything left over goes to
- *     `targets[0]` (highest reqLevel) as pure hack (kind "overflow"),
- *     ignoring the cap/gap/cooldown entirely (spec point 5).
+ *     the first target within the security gap (else `targets[0]`) as pure
+ *     hack (kind "overflow"), ignoring the cap (spec point 5, amended 2026-12-25).
  *
  * Deterministic; no ns.
  * @param {{hostname: string, freeRam: number}[]} hosts
- * @param {{server: string, sec: number, minSec: number, crushOk: boolean}[]} targets sorted by reqLevel desc; targets[0] is the overflow absorber
+ * @param {{server: string, sec: number, minSec: number, crushOk: boolean}[]} targets best first; the first under-gap one is the overflow absorber
  * @param {Record<string, number>} ramCosts keyed by XP_SCRIPTS.hack/weaken
  * @param {{crushSecGap: number, weakenSecPerThread: number, crushOversize: number, hackSecPerThread: number, holdOversize: number, holdHackWave: number, overflowEnabled: boolean}} opts
  */
@@ -246,7 +257,9 @@ export function planXpJobs(hosts, targets, ramCosts, opts) {
 
   // (d) overflow -- everything left goes to targets[0] as pure hack
   if (overflowEnabled) {
-    const absorber = targets[0].server;
+    // Never dump the fleet on a server still far above minimum security: those hacks
+    // hold every GB for minutes. Falls back to targets[0] when none is tamed yet.
+    const absorber = (targets.find((t) => !overGap.get(t.server)) ?? targets[0]).server;
     const placed = draw(hackRam, Infinity, (hostname, threads) => {
       jobs.push({ hostname, script: XP_SCRIPTS.hack, threads, target: absorber, kind: "overflow" });
     });
@@ -272,6 +285,12 @@ export async function main(ns) {
     [XP_SCRIPTS.hack]: ns.getScriptRam(XP_SCRIPTS.hack, "home"),
     [XP_SCRIPTS.weaken]: ns.getScriptRam(XP_SCRIPTS.weaken, "home"),
   };
+  // Workers from a previous run hold RAM this run knows nothing about; the crush ledger
+  // below is lost on restart too, so start both clean.
+  const workerFiles = Object.values(XP_SCRIPTS);
+  for (const host of new Set(["home", ...scanNetwork(ns)])) {
+    for (const proc of ns.ps(host)) if (workerFiles.includes(proc.filename.replace(/^\//, ""))) ns.kill(proc.pid);
+  }
   let uid = 0;
   let logEntries = [];
   // Per-target crush-volley cooldown (S8): server -> timestamp before which no
@@ -311,6 +330,11 @@ export async function main(ns) {
         rooted: ns.hasRootAccess(server),
         reqLevel: ns.getServerRequiredHackingLevel(server),
         maxMoney: ns.getServerMaxMoney(server),
+        rate: xpRate({
+          baseSec: ns.getServerBaseSecurityLevel(server),
+          chance: ns.hackAnalyzeChance(server),
+          hackTimeMs: ns.getHackTime(server),
+        }),
       });
     }
     const playerLevel = ns.getHackingLevel();

@@ -6,6 +6,16 @@ one-or-two-line summary; the full design/validation story lives in the linked ph
 
 ---
 
+## 2026-12-25
+
+- **BN8 endgame started.** The stock engine reached about $10q in a day with nothing spending it. Home RAM
+  64 GB -> 2 PB ($461t), all openers, whole network rooted. New `bn8run.js` grafts 30 augs chosen for the
+  hacking multiplier and runs through to The Red Pill, stopping before the install. Also `bn8recon.js`,
+  `tools/bb/seed.mjs`, and a per-tier cost cap on `upgradehomeram.js`.
+- **`xpfarm.js` stall fixed.** It ranked targets by required level and sent all spare RAM to the top one even
+  at 53/18 security, so rooting harder servers dropped exp to ~0. Now ranked by measured exp rate, spare RAM
+  goes only to a weakened target, and a restart clears leftover workers.
+
 ## 2026-12-24
 
 - **Stock engine built (`stocktrader.js`) and BN8 un-stuck.** BN8 had idled 15 days after the unattended
