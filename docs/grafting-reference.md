@@ -73,7 +73,11 @@ In-game text, verbatim (Grafting tab, at Entropy strength 1):
 
 - **Exactly `0.98^k`**, across **every** multiplier — combat, hacking, charisma, company, faction
   rep, crime, hacknet. Confirmed by measurement, not merely by the label (§4).
-- **Cleared only by an augmentation install.** Nothing else reduces it.
+- **Cleared by an augmentation install, or by grafting `violet Congruity Implant`** [measured 2026-12-26, BN8].
+  Grafted 18th, it reset entropy to 0 (hacking mult x1.41 = `1 / 0.98^17` exactly) and the 12 grafts after
+  it added none. Cost there: $150t and 0.23 h. **If affordable, graft it first.** Its stats read all 1.0, so
+  no mult-based planner will ever pick it. (`logs/bn8run-log.json`)
+- Grafted augs count toward a faction's required augmentation count (Daedalus 30) [measured 2026-12-26].
 - It taxes the very stat being grafted for, so a graft ladder must carry `0.98^k` **inside** its
   arithmetic rather than mention it in a footnote.
 

@@ -29,8 +29,11 @@ on request — hold to them even when the moment is uncomfortable.
     Design, and why those 30: [`docs/stock-engine.md`](docs/stock-engine.md) §4.
   - 🔴 **Nothing else may take the player-action slot while it grafts** (`backdoorfactions.js`,
     `augfarmer.js`, a class, travel by hand): the graft and its price are forfeited.
-  - **Open:** do grafted augs count toward Daedalus's 30? Not confirmed until the invite arrives. If all 30
-    are in, hacking is over 2,500 and no invite comes, the fallback is buying faction augs and installing.
+  - ✅ **Done 2026-12-26 04:50 local: stage `ready-to-install`, The Red Pill is queued.** All 30 grafts, none lost.
+  - ✅ **Grafted augs DO count toward Daedalus's 30** [measured]: money and hacking had passed their gates long
+    before, and the invite came the moment the 30th graft landed, with nothing ever installed.
+  - 🔴 **Next is the install, which wipes all cash and stock: Kenneth's go-ahead first.** After it: re-buy
+    the 5 openers ($287m), hacking 3,000 (quick at the 9.96 multiplier), backdoor `w0r1d_d43m0n`.
   - **Open (Kenneth):** which node next. The destroy needs a choice and nobody should repeat BN8's idle entry.
   - Bladeburner, gang, corp and Stanek are all unavailable in BN8.
 - **Durable lessons (distilled from five node clears; evidence in `docs/bitnode-history.md`):**

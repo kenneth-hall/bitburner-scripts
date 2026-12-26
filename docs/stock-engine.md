@@ -82,6 +82,8 @@ What remains is time, and `src/bn8run.js` (resident) runs it:
   | **Chosen** | **18.9** | **5.4** | **9e8** |
   | Most hacking | 29.8 | 18.9 | 3e4 |
 
+- **Result:** 18.9 h as predicted, and the multiplier ended at **9.96, not 5.4**, because `violet Congruity
+  Implant` (included only as a cheap filler) removes entropy. See `grafting-reference.md` §3.
 - It buys openers, roots, grafts, joins Daedalus, donates and buys The Red Pill. It **never installs**.
 
 Not planned: limit/stop orders (the engine already checks every tick) and `promoteStock` (needs a

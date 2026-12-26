@@ -6,6 +6,11 @@ one-or-two-line summary; the full design/validation story lives in the linked ph
 
 ---
 
+## 2026-12-26
+
+- **BN8: 30/30 grafts, Daedalus joined, The Red Pill queued**, 18.9 h unattended with none lost. Measured:
+  grafts count toward the Daedalus 30, and `violet Congruity Implant` removes entropy.
+
 ## 2026-12-25
 
 - **BN8 endgame started.** The stock engine reached about $10q in a day with nothing spending it. Home RAM
